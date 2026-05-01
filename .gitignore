@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.venv/
+.env
+
+# Node
+node_modules/
+dist/
+build/
+.DS_Store
+
+# Logs
+*.log
+
+# Scripts (Local Development)
+# Note: Keep the scripts/ folder tracked but ignore any local scratch files
+scratch/
