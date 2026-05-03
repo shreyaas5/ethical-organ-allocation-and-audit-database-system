@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import AppLayout from "@/components/AppLayout";
+import { API_BASE_URL } from "@/api";
+
 import { StatusBadge } from "@/components/StatusBadge";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -21,8 +23,8 @@ const Organs = () => {
   const fetchData = async () => {
     try {
       const [organsRes, donorsRes] = await Promise.all([
-        fetch("http://localhost:8000/organs"),
-        fetch("http://localhost:8000/donors")
+        fetch(`${API_BASE_URL}/organs`),
+        fetch(`${API_BASE_URL}/donors`)
       ]);
       setOrgans(await organsRes.json());
       setDonors(await donorsRes.json());
@@ -42,7 +44,7 @@ const Organs = () => {
     }
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:8000/organs", {
+      const res = await fetch(`${API_BASE_URL}/organs`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

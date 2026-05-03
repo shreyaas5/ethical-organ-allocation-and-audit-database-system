@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import AppLayout from "@/components/AppLayout";
+import { API_BASE_URL } from "@/api";
+
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -22,8 +24,8 @@ const WaitingList = () => {
   const fetchData = async () => {
     try {
       const [listRes, recRes] = await Promise.all([
-        fetch("http://localhost:8000/waiting_list"),
-        fetch("http://localhost:8000/recipients")
+        fetch(`${API_BASE_URL}/waiting_list`),
+        fetch(`${API_BASE_URL}/recipients`)
       ]);
       setList(await listRes.json());
       setRecipients(await recRes.json());
@@ -43,7 +45,7 @@ const WaitingList = () => {
     }
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:8000/waiting_list", {
+      const res = await fetch(`${API_BASE_URL}/waiting_list`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

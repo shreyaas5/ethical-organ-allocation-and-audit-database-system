@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import AppLayout from "@/components/AppLayout";
+import { API_BASE_URL } from "@/api";
+
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -12,7 +14,7 @@ const AuditLogs = () => {
   const [filter, setFilter] = useState("all");
 
   useEffect(() => {
-    fetch("http://localhost:8000/logs")
+    fetch(`${API_BASE_URL}/logs`)
       .then(res => res.json())
       .then(data => {
         const mappedLogs = data.map((l: any) => ({

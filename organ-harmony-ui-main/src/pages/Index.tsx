@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import AppLayout from "@/components/AppLayout";
+import { API_BASE_URL } from "@/api";
+
 import { StatCard } from "@/components/StatCard";
 import { StatusBadge } from "@/components/StatusBadge";
 import { HeartPulse, Users, Boxes, CheckCircle2 } from "lucide-react";
@@ -10,12 +12,12 @@ const Dashboard = () => {
   const [stats, setStats] = useState({ donors: 0, recipients: 0, organs: 0, allocations: 0 });
 
   useEffect(() => {
-    fetch("http://localhost:8000/stats")
+    fetch(`${API_BASE_URL}/stats`)
       .then(res => res.json())
       .then(data => setStats(data))
       .catch(err => console.error("Error fetching stats:", err));
 
-    fetch("http://localhost:8000/allocations")
+    fetch(`${API_BASE_URL}/allocations`)
       .then(res => res.json())
       .then(data => {
         const mappedData = data.map((r: any) => ({

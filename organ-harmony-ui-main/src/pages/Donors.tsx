@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import AppLayout from "@/components/AppLayout";
+import { API_BASE_URL } from "@/api";
+
 import { StatusBadge } from "@/components/StatusBadge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,7 +23,7 @@ const Donors = () => {
 
   const fetchDonors = async () => {
     try {
-      const res = await fetch("http://localhost:8000/donors");
+      const res = await fetch(`${API_BASE_URL}/donors`);
       const data = await res.json();
       setDonors(data);
     } catch (err) {
@@ -40,7 +42,7 @@ const Donors = () => {
     }
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:8000/donors", {
+      const res = await fetch(`${API_BASE_URL}/donors`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

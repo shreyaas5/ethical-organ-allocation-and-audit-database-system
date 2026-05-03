@@ -1,5 +1,7 @@
 import { useState } from "react";
 import AppLayout from "@/components/AppLayout";
+import { API_BASE_URL } from "@/api";
+
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -24,7 +26,7 @@ const Allocation = () => {
     setLoading(true);
     setResult(null);
     try {
-      const response = await fetch(`http://localhost:8000/allocate/${organ}`, {
+      const response = await fetch(`${API_BASE_URL}/allocate/${organ}`, {
         method: "POST"
       });
       const data = await response.json();

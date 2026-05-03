@@ -20,10 +20,11 @@ load_dotenv()
 
 def get_db():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
+        host=os.getenv("DB_HOST", "localhost"),
+        user=os.getenv("DB_USER", "root"),
         password=os.getenv("DB_PASSWORD", "password"),
-        database="organ_allocation"
+        database=os.getenv("DB_NAME", "organ_allocation"),
+        port=int(os.getenv("DB_PORT", 3306))
     )
 
 class DonorCreate(BaseModel):
